@@ -1,9 +1,11 @@
+
 rules_version = '2';
 service cloud.firestore {
  match /databases/{db}/documents {
   function me() { return get(/databases/$(db)/documents/profiles/$(request.auth.uid)).data; }
-  function staff() { return request.auth != null && me().actif == true; }
-  function admin() { return staff() && me().role == 'admin'; }
+  function owner() { return request.auth != null && request.auth.uid == 'ZbSSQEZVSZVW7mVZmI5J101bo3v1'; }
+  function staff() { return owner() || (request.auth != null && me().actif == true); }
+  function admin() { return owner() || (staff() && me().role == 'admin'); }
   match /menu/{i} { allow read: if true; allow write: if staff(); }
   match /paiements/{i} { allow read: if true; allow write: if staff(); }
   match /config/{i} { allow read: if true; allow write: if admin(); }
@@ -12,6 +14,7 @@ service cloud.firestore {
    allow create, update: if admin() && request.resource.data.role == 'gestionnaire';
   }
   match /refs/{r} {
+   allow get: if owner();
    allow create: if getAfter(/databases/$(db)/documents/orders/$(request.resource.data.order)).data.ref == r;
   }
   match /orders/{o} {
