@@ -1,8 +1,8 @@
 const firebaseConfig = {
-  apiKey: "AIzaSyBk2u3_WZN15tc9B42yvUxQbTbMngXd3aQ",
-  authDomain: "vitrinemeubles.firebaseapp.com",
-  projectId: "vitrinemeubles",
-  storageBucket: "vitrinemeubles.firebasestorage.app",
-  messagingSenderId: "445067201337",
-  appId: "1:445067201337:web:f096abd9c342b35ce636e8"
+  apiKey: "AIzaSyDLojRzTxIoQqSuMI8AuAa_gbG2WRw4Ufk",
+  authDomain: "restopatbonjour.firebaseapp.com",
+  projectId: "restopatbonjour",
+  storageBucket: "restopatbonjour.firebasestorage.app",
+  messagingSenderId: "255886380487",
+  appId: "1:255886380487:web:8fa05a3a9205b41f585de2"
 };
