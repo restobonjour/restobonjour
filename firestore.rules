@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{db}/documents {
+  function me() { return get(/databases/$(db)/documents/profiles/$(request.auth.uid)).data; }
+  function staff() { return request.auth != null && me().actif == true; }
+  function admin() { return staff() && me().role == 'admin'; }
+  match /menu/{i} { allow read: if true; allow write: if staff(); }
+  match /paiements/{i} { allow read: if true; allow write: if staff(); }
+  match /config/{i} { allow read: if true; allow write: if admin(); }
+  match /profiles/{u} {
+   allow read: if request.auth != null && (request.auth.uid == u || admin());
+   allow create, update: if admin() && request.resource.data.role == 'gestionnaire';
+  }
+  match /refs/{r} {
+   allow create: if getAfter(/databases/$(db)/documents/orders/$(request.resource.data.order)).data.ref == r;
+  }
+  match /orders/{o} {
+   allow get: if true;
+   allow list: if staff();
+   allow create: if request.resource.data.statut == 'nouvelle' && request.resource.data.paye == false
+    && request.resource.data.keys().hasOnly(['nom','tel','mode','adresse','note','reseau','payeur','ref','items','total','statut','paye','created'])
+    && request.resource.data.nom is string && request.resource.data.nom.size() <= 60
+    && request.resource.data.tel.matches('[0-9+ ]{8,20}')
+    && request.resource.data.ref.size() >= 6 && request.resource.data.ref.size() <= 40
+    && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 30
+    && request.resource.data.total is int && request.resource.data.total > 0
+    && get(/databases/$(db)/documents/config/main).data.ouvert == true
+    && !exists(/databases/$(db)/documents/refs/$(request.resource.data.ref))
+    && getAfter(/databases/$(db)/documents/refs/$(request.resource.data.ref)).data.order == o;
+   allow update: if staff()
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut','paye'])
+    && (request.resource.data.paye == true || request.resource.data.statut in ['nouvelle','annulée']);
+  }
+ }
+}

@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Bonjour, resto pâtisserie</title><meta name="theme-color" content="#7d1f2d">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Figtree,sans-serif;background:#fffdf3;color:#24130f}
+header{background:#24130f;color:#ffd23f;padding:14px}h1{font:36px Yellowtail,cursive;margin:0}
+nav{display:flex;gap:6px;overflow:auto;background:#7d1f2d;padding:8px;position:sticky;top:0}
+main{max-width:720px;margin:auto;padding:12px 12px 90px}h2{color:#7d1f2d;margin:20px 0 6px}
+button,input,select,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid #bbaaa0;max-width:100%}
+button{background:#ffd23f;border:0;font-weight:700;cursor:pointer;white-space:nowrap}button:disabled{opacity:.45}
+input,select,textarea{width:100%;margin:4px 0;background:#fff}
+.l{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #cbb;padding:9px 0;flex-wrap:wrap}
+.c{border:2px solid #7d1f2d;border-radius:10px;padding:10px;margin:10px 0}small{color:#765}
+#install{background:#ffd23f;padding:10px;text-align:center}[hidden]{display:none!important}
+#bar{position:fixed;bottom:12px;left:12px;right:12px;background:#7d1f2d;color:#fff}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hero{display:block;width:calc(100% + 28px);margin:-14px -14px 10px;height:190px;object-fit:cover}
+</style></head><body>
+<header><img class="hero" src="hero.jpg" alt="Plats servis au restaurant Le Bonjour"><h1>Resto Pâtisserie Le Bonjour</h1><div id="info"></div></header>
+<div id="install" hidden><img src="icon-192.png" alt="" width="32" style="vertical-align:middle;border-radius:8px"> Commandez plus vite : <button id="ib">Installer l’application</button> <button onclick="install.hidden=true">Plus tard</button></div>
+<nav><button onclick="go('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a2 2 0 004 0V3M8 3v18M18 21V3c-3 2-4 5-4 9h4"/></svg>Menu</button><button onclick="go('cart')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>Panier</button><button onclick="go('track')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Ma commande</button><button onclick="go('staff')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Connexion</button></nav>
+<main id="app">Chargement…</main><button id="bar" hidden onclick="go('cart')"></button>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script><script src="menu.js"></script><script src="app.js"></script></body></html>
