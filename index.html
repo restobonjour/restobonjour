@@ -17,7 +17,25 @@ input,select,textarea{width:100%;margin:4px 0;background:#fff}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hero{display:block;width:calc(100% + 28px);margin:-14px -14px 10px;height:190px;object-fit:cover}
 #login{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;padding:8px 12px;box-shadow:0 2px 8px #0008}#login svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #back{display:none;margin:12px}.page header,.page nav,.page #install,.page #bar{display:none!important}.page #back{display:inline-block}
-</style></head><body><script>if(location.search==='?connexion'){document.body.className='page';document.title='Connexion, Le Bonjour'}</script>
+h1{font-size:30px;line-height:1.15}header{text-align:center}body:not([data-v=menu]) .hero{height:90px}
+button{min-height:44px;border-radius:12px}input,select,textarea{min-height:48px;border-radius:12px;margin:6px 0}
+nav button{background:transparent;color:#ffd23f}h2{font-size:19px}
+.l{border-bottom:1px solid #eee3d6;padding:12px 2px}.c{border:0;background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 8px #24130f1f}
+.who{display:flex;justify-content:space-between;align-items:center;background:#24130f;color:#ffd23f;border-radius:16px;padding:10px 14px}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#f3e9da;padding:4px;border-radius:14px;margin:10px 0;position:sticky;top:6px;z-index:2}
+.tabs button{background:transparent;color:#5a3a30;padding:8px 1px;font-size:clamp(11px,3.1vw,15px);min-width:0}.tabs .on{background:#7d1f2d;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stats div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:12px;box-shadow:0 1px 8px #24130f1f}.stats b{display:block;font-size:19px;color:#7d1f2d}
+.empty{text-align:center;color:#765;padding:30px 10px}.c[class*=" s"]{border-left:6px solid #e8a100}.c.s2,.c.s3{border-color:#2563a8}.c.s4{border-color:#2e7d45}.c.s5{border-color:#999;opacity:.6}
+#back{background:transparent;color:#7d1f2d;margin:4px 6px}
+.poster{background:linear-gradient(#ffd23f,#fff1b8 18%,#c9414f 55%,#6e1826);border:6px solid #24130f;border-radius:18px;overflow:hidden;padding:0 12px 12px;box-shadow:0 8px 24px #24130f55}
+.pt{background:#24130f;color:#fff;text-align:center;margin:0 -12px;padding:10px 8px 26px;border-radius:0 0 50% 50%/0 0 28px 28px;font-size:14px}.pt strong{display:block;font:46px Yellowtail,cursive;color:#ffd23f}
+.poster h2{display:table;margin:18px auto 8px;background:#24130f;color:#ffd23f;font:26px Yellowtail,cursive;padding:2px 26px;border-radius:30px;transform:rotate(-2deg)}
+.poster .l{flex-wrap:nowrap;background:#fffdf3;border:0;border-radius:12px;margin:6px 0;padding:8px;gap:6px}.poster .l b{font-size:14px;text-transform:uppercase;min-width:0}
+.poster em{display:inline-block;font-style:normal;color:#c0283a;margin-right:5px}.poster .l i{flex:1;border-bottom:3px dotted #c0283a66;min-width:6px}
+.poster .l span{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.poster .l button{background:#c0283a;color:#fff;border-radius:30px;min-height:38px;padding:6px 12px}
+.ph{height:120px;margin:16px 0 0;border:4px solid #fff;border-radius:16px;background:url(hero.jpg) center/cover;transform:rotate(1.5deg)}
+.pf{text-align:center;color:#ffd23f;font:24px Yellowtail,cursive;padding:14px 0 2px}.poster p{text-align:center}
+</style></head><body data-v="menu"><script>if(location.search==='?connexion'){document.body.className='page';document.title='Connexion, Le Bonjour'}</script>
 <header><button id="login" onclick="go('staff')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Connexion</button><img class="hero" src="hero.jpg" alt="Plats servis au restaurant Le Bonjour"><h1>Resto Pâtisserie Le Bonjour</h1><div id="info"></div></header>
 <div id="install" hidden><img src="icon-192.png" alt="" width="32" style="vertical-align:middle;border-radius:8px"> Commandez plus vite : <button id="ib">Installer l’application</button> <button onclick="install.hidden=true">Plus tard</button></div>
 <nav><button onclick="go('menu')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v8a2 2 0 004 0V3M8 3v18M18 21V3c-3 2-4 5-4 9h4"/></svg>Menu</button><button onclick="go('cart')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>Panier</button><button onclick="go('track')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Ma commande</button></nav>
@@ -44,7 +62,7 @@ const STAT=['nouvelle','en préparation','prête','en livraison','terminée','an
 const col=n=>db.collection(n), all=async q=>(await q.get()).docs.map(d=>({id:d.id,...d.data()}));
 addEventListener('unhandledrejection',e=>alert('Action impossible : '+e.reason.message));
 const PAGE=document.body.classList.contains('page');
-async function go(v){if(v==='staff'&&!PAGE){location.href='./?connexion';return}if(v!=='staff'&&PAGE){location.href='./';return}view=v;off&&off();off=null;scrollTo(0,0);
+async function go(v){if(v==='staff'&&!PAGE){location.href='./?connexion';return}if(v!=='staff'&&PAGE){location.href='./';return}view=v;document.body.dataset.v=v;off&&off();off=null;scrollTo(0,0);
  if(v==='cart')await refresh();render()}
 const total=()=>cart.reduce((t,l)=>t+l.p*l.q,0);
 function bar(){const b=$('#bar');b.hidden=!cart.length||view!=='menu';b.textContent='Voir le panier : '+F(total())}
@@ -54,8 +72,9 @@ async function refresh(){demo=false;try{menu=(await all(col('menu'))).sort((a,b)
 function add(id,big){const m=menu.find(x=>x.id===id),k=id+'-'+big,l=cart.find(x=>x.k===k);
  l?l.q=Math.min(50,l.q+1):cart.push({k,id,big,q:1,n:m.nom+(big?' (grand)':''),p:big?m.prix2:m.prix});save('cart',cart);bar()}
 function qty(i,d){cart[i].q=Math.min(50,cart[i].q+d);if(cart[i].q<1)cart.splice(i,1);save('cart',cart);render()}
-function list(q=''){return [...new Set(menu.map(m=>m.categorie))].map(c=>{const r=menu.filter(m=>m.categorie===c&&m.nom.toLowerCase().includes(q.toLowerCase()));
- return r.length?`<h2>${esc(c)}</h2>`+r.map(m=>`<div class="l"><b>${esc(m.nom)}</b><span>${m.dispo?`<button onclick="add('${m.id}',false)">${F(m.prix)} +</button> ${m.prix2?`<button onclick="add('${m.id}',true)">${F(m.prix2)} +</button>`:''}`:'<small>Indisponible</small>'}</span></div>`).join(''):''}).join('')}
+function list(q=''){const h=[...new Set(menu.map(m=>m.categorie))].map((c,n)=>{const r=menu.filter(m=>m.categorie===c&&m.nom.toLowerCase().includes(q.toLowerCase()));
+ return r.length?(n%2&&!q?`<div class="ph" style="background-position:${(n>>1)%3*50}% center"></div>`:'')+`<h2>${esc(c)}</h2>`+r.map(m=>`<div class="l"><b><em>${m.num}</em>${esc(m.nom)}</b><i></i><span>${m.dispo?`<button onclick="add('${m.id}',false)">${F(m.prix)} +</button> ${m.prix2?`<button onclick="add('${m.id}',true)">${F(m.prix2)} +</button>`:''}`:'<small>Indisponible</small>'}</span></div>`).join(''):''}).join('');
+ return `<div class="poster"><div class="pt"><strong>Notre menu</strong>Touchez un prix pour commander</div>${h||'<p>Aucun plat trouvé.</p>'}<div class="pf">Sur place, à emporter ou en livraison</div></div>`}
 function render(){bar();const a=$('#app');
  if(view==='menu')a.innerHTML=`<input placeholder="Chercher un plat" oninput="$('#ls').innerHTML=list(this.value)"><div id="ls">${list()}</div>`;
  if(view==='cart')a.innerHTML=!cart.length?'<p>Votre panier est vide. Choisissez un plat dans le menu.</p>':
@@ -63,16 +82,16 @@ function render(){bar();const a=$('#app');
   `<form onsubmit="order(event)"><input name="nom" placeholder="Votre nom" required maxlength="60"><input name="tel" type="tel" placeholder="Téléphone" required pattern="[0-9+ ]{8,20}">
   <select name="mode" onchange="adr.hidden=adr.required=this.value!=='livraison';sum(this.value)"><option value="retrait">Je passe récupérer</option><option value="livraison">Livraison (+${F(cfg.frais)})</option></select>
   <input id="adr" name="adresse" placeholder="Quartier et repères" hidden maxlength="200"><textarea name="note" placeholder="Précisions (piment, heure…)" maxlength="300"></textarea>
-  <div class="c"><b>Payez d’abord par Mobile Money</b><p id="sum">À envoyer : <b>${F(total())}</b></p>${pay.filter(p=>p.actif).map(p=>`<p>${esc(p.reseau)} : <b>${esc(p.numero)}</b> (${esc(p.titulaire)})</p>`).join('')}<p><small>Envoyez le montant exact, puis recopiez l’ID de transaction reçu par SMS.</small></p>
-  <select name="reseau" required aria-label="Réseau utilisé">${pay.filter(p=>p.actif).map(p=>`<option>${esc(p.reseau)}</option>`).join('')}</select><input name="payeur" type="tel" placeholder="Numéro qui a payé" required pattern="[0-9+ ]{8,20}"><input name="ref" placeholder="ID de transaction" required minlength="6" maxlength="40"></div><button ${cfg.ouvert&&pay.some(p=>p.actif)?'':'disabled'}>${demo?'Commandes bientôt disponibles, ne payez pas':!cfg.ouvert?'Restaurant fermé':pay.some(p=>p.actif)?'J’ai payé, commander':'Paiement indisponible, ne payez pas'}</button></form>`;
+  <div class="c"><b>Payez d’abord par Mobile Money</b><p id="sum">À envoyer : <b>${F(total())}</b></p>${pay.filter(p=>p.actif).map(p=>`<p>${esc(p.reseau)} : <b>${esc(p.numero)}</b> (${esc(p.titulaire)})</p>`).join('')}<p><small>Envoyez le montant exact, puis indiquez le numéro qui a payé.</small></p>
+  <select name="reseau" required aria-label="Réseau utilisé">${pay.filter(p=>p.actif).map(p=>`<option>${esc(p.reseau)}</option>`).join('')}</select><input name="payeur" type="tel" placeholder="Numéro qui a payé" required pattern="[0-9+ ]{8,20}"></div><button ${cfg.ouvert&&pay.some(p=>p.actif)?'':'disabled'}>${demo?'Commandes bientôt disponibles, ne payez pas':!cfg.ouvert?'Restaurant fermé':pay.some(p=>p.actif)?'J’ai payé, commander':'Paiement indisponible, ne payez pas'}</button></form>`;
  if(view==='track')track();if(view==='staff')staff()}
 function sum(m){$('#sum').innerHTML=`À envoyer : <b>${F(total()+(m==='livraison'?cfg.frais:0))}</b>`}
 async function order(e){e.preventDefault();const b=e.target.querySelector('button:last-child');b.disabled=true;
- const d=Object.fromEntries(new FormData(e.target)),ref=d.ref.toUpperCase().replace(/[^A-Z0-9.-]/g,''),o=col('orders').doc();
+ const d=Object.fromEntries(new FormData(e.target)),o=col('orders').doc(),ref=o.id.toUpperCase();
  const items=cart.map(l=>({id:l.id,big:l.big,q:l.q,n:l.n,p:l.p}));
  try{const w=db.batch();w.set(col('refs').doc(ref),{order:o.id});
  w.set(o,{nom:d.nom,tel:d.tel,mode:d.mode,adresse:d.adresse||'',note:d.note,reseau:d.reseau,payeur:d.payeur,ref,items,total:total()+(d.mode==='livraison'?cfg.frais:0),statut:'nouvelle',paye:false,created:Date.now()});await w.commit()}
- catch{b.disabled=false;return alert('Commande refusée : ID de transaction déjà utilisé, restaurant fermé ou connexion coupée. Ne payez pas une seconde fois, appelez le restaurant.')}
+ catch{b.disabled=false;return alert('Commande refusée : restaurant fermé, numéro invalide ou connexion coupée. Ne payez pas une seconde fois, appelez le restaurant.')}
  save('last',o.id);cart=[];save('cart',cart);go('track')}
 async function track(){const a=$('#app'),id=load('last',null);if(!id)return a.innerHTML='<p>Aucune commande passée depuis ce téléphone.</p>';
  off=col('orders').doc(id).onSnapshot(d=>{const o=d.data();a.innerHTML=o?`<div class="c"><h2>Commande ${d.id.slice(0,5).toUpperCase()}</h2><p>Statut : <b>${esc(o.statut)}</b></p><p>Total : ${F(o.total)}</p><p>${o.paye?'Paiement confirmé':'Paiement en cours de vérification'}</p></div>`:'<p>Commande introuvable.</p>'})}
@@ -81,7 +100,7 @@ async function staff(){const a=$('#app'),session=(await ready,auth.currentUser);
  if(session&&!me){try{await col('refs').doc('moi').get();me={nom:'Administrateur',role:'admin',actif:true}}catch{}}
  if(!me?.actif)return a.innerHTML=`<h2>Connexion de l’équipe</h2><form onsubmit="login(event)"><input name="email" type="email" placeholder="E-mail" required><input name="password" type="password" placeholder="Mot de passe" required><button>Se connecter</button></form>${session?`<p>Ce compte n’est pas autorisé : ${why}.</p><p>Projet : ${esc(firebaseConfig.projectId)}<br>Votre UID : <b style="word-break:break-all;user-select:all">${session.uid}</b></p><div class="c"><b>Devenir administrateur, sans créer de collection</b><p>1. Copiez les règles. 2. Dans Firebase, Firestore > Règles : effacez tout, collez, puis Publier. 3. Rechargez cette page.</p><button onclick="copyRules('${session.uid}')">Copier les règles</button><textarea id="rt" rows="6" readonly hidden></textarea></div><p><button onclick="logout()">Changer de compte</button></p>`:''}`;
  const tabs=[['orders','Commandes'],['dishes','Menu'],['money','Paiement'],...(me.role==='admin'?[['team','Comptes'],['conf','Réglages']]:[])];
- a.innerHTML=`<p>${esc(me.nom)} (${me.role}) <button onclick="logout()">Se déconnecter</button></p><p>${tabs.map(t=>`<button onclick="tab='${t[0]}';go('staff')">${t[1]}</button>`).join(' ')}</p><div id="pane"></div>`;
+ a.innerHTML=`<div class="who"><b>${esc(me.nom)}</b><button onclick="logout()">Se déconnecter</button></div><div class="tabs">${tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';go('staff')">${t[1]}</button>`).join('')}</div><div id="pane"></div>`;
  ({orders,dishes,money,team,conf})[tab]();}
 async function copyRules(u){const t=RULES.replace('__UID__',u);try{await navigator.clipboard.writeText(t);alert('Règles copiées')}catch{const a=$('#rt');a.hidden=false;a.value=t;a.select()}}
 async function login(e){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));await auth.signInWithEmailAndPassword(d.email,d.password);go('staff')}
@@ -90,7 +109,7 @@ function beep(){try{const c=new AudioContext(),o=c.createOscillator();o.connect(
 function orders(){off=col('orders').orderBy('created','desc').limit(100).onSnapshot(q=>{const r=q.docs.map(d=>({id:d.id,...d.data()})),p=$('#pane');if(!p||tab!=='orders'||view!=='staff')return;
  if(last!==null&&r[0]?.created>last)beep();last=r[0]?.created??0;
  const t=r.filter(o=>o.statut==='terminée'&&new Date(o.created).toDateString()===new Date().toDateString());
- p.innerHTML=`<p>Aujourd’hui : <b>${t.length}</b> terminées, <b>${F(t.reduce((s,o)=>s+o.total,0))}</b></p>`+r.map(o=>`<div class="c"><b>${o.id.slice(0,5).toUpperCase()}, ${esc(o.nom)}</b> <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a><br><small>${new Date(o.created).toLocaleString('fr-FR')}, ${o.mode} ${esc(o.adresse)}</small><br>${o.items.map(i=>`${i.q} × ${esc(i.n)}`).join('<br>')}<br><i>${esc(o.note)}</i><br><b>${F(o.total)}</b>${o.total!==due(o)?` <b style="color:#c00">Attention : au menu, ${F(due(o))}</b>`:''}<br>${esc(o.reseau)}, payé par ${esc(o.payeur)}, ID ${esc(o.ref)}<br>${o.paye?'<b>Paiement confirmé</b>':`<button onclick="payOk('${o.id}',${o.total})">Confirmer le paiement</button>`}<select onchange="setStat('${o.id}',this.value)">${STAT.map(s=>`<option ${s===o.statut?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')})}
+ p.innerHTML=`<div class="stats"><div><b>${r.filter(o=>!['terminée','annulée'].includes(o.statut)).length}</b>en cours</div><div><b>${t.length}</b>terminées aujourd’hui</div><div><b>${F(t.reduce((s,o)=>s+o.total,0))}</b>recette du jour</div></div>`+(r.length?'':'<p class="empty">Aucune commande pour le moment. Les nouvelles commandes apparaîtront ici avec une alerte sonore.</p>')+r.map(o=>`<div class="c s${STAT.indexOf(o.statut)}"><b>${o.id.slice(0,5).toUpperCase()}, ${esc(o.nom)}</b> <a href="tel:${esc(o.tel)}">${esc(o.tel)}</a><br><small>${new Date(o.created).toLocaleString('fr-FR')}, ${o.mode} ${esc(o.adresse)}</small><br>${o.items.map(i=>`${i.q} × ${esc(i.n)}`).join('<br>')}<br><i>${esc(o.note)}</i><br><b>${F(o.total)}</b>${o.total!==due(o)?` <b style="color:#c00">Attention : au menu, ${F(due(o))}</b>`:''}<br>${esc(o.reseau)}, payé par ${esc(o.payeur)}<br>${o.paye?'<b>Paiement confirmé</b>':`<button onclick="payOk('${o.id}',${o.total})">Confirmer le paiement</button>`}<select onchange="setStat('${o.id}',this.value)">${STAT.map(s=>`<option ${s===o.statut?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')})}
 function due(o){return o.items.reduce((t,i)=>{const m=menu.find(x=>x.id===i.id);return t+(m?(i.big?m.prix2:m.prix):0)*i.q},o.mode==='livraison'?cfg.frais:0)}
 async function setStat(id,statut){try{await col('orders').doc(id).update({statut})}catch{alert('Confirmez d’abord le paiement.');go('staff')}}
 async function dishes(id){await refresh();const m=menu.find(x=>x.id===id)||{num:menu.length+1,nom:'',categorie:'Plats',prix:'',prix2:'',dispo:true};
@@ -112,7 +131,7 @@ let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt
 $('#ib').onclick=async()=>{if(prompt_){prompt_.prompt();prompt_=null;$('#install').hidden=true}else alert('Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ».')};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#install').hidden=false;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
-async function payOk(id,t){if(confirm('Avez-vous vu '+F(t)+' arriver sur le compte Mobile Money, avec le même ID ?'))await col('orders').doc(id).update({paye:true})}
+async function payOk(id,t){if(confirm('Avez-vous vu '+F(t)+' arriver du numéro du client sur le compte Mobile Money ?'))await col('orders').doc(id).update({paye:true})}
 function money(){$('#pane').innerHTML=[...pay,{reseau:'',numero:'',titulaire:'',actif:true}].map(p=>`<form class="c" onsubmit="savePay(event,'${p.id||''}')"><b>${p.id?esc(p.reseau):'Ajouter un numéro'}</b><input name="reseau" placeholder="Réseau (Orange Money, Moov Money…)" value="${esc(p.reseau)}" required><input name="numero" type="tel" placeholder="Numéro" value="${esc(p.numero)}" required><input name="titulaire" placeholder="Nom du titulaire" value="${esc(p.titulaire)}" required><label><input style="width:auto" type="checkbox" name="actif" ${p.actif?'checked':''}> Actif</label><br><button>Enregistrer</button></form>`).join('')}
 async function savePay(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.actif=!!d.actif;await (id?col('paiements').doc(id):col('paiements').doc()).set(d);await refresh();money();alert('Numéro enregistré')}
 (async()=>{if(!firebaseConfig.apiKey)return $('#app').innerHTML='<p>Site à configurer : remplissez config.js (voir LISEZMOI).</p>';
