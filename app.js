@@ -4,8 +4,9 @@ let demo=false,auth,off,ready,db,menu=[],cfg={},pay=[],me=null,view='menu',tab='
 const STAT=['nouvelle','en préparation','prête','en livraison','terminée','annulée'];
 const col=n=>db.collection(n), all=async q=>(await q.get()).docs.map(d=>({id:d.id,...d.data()}));
 addEventListener('unhandledrejection',e=>alert('Action impossible : '+e.reason.message));
-async function go(v){view=v;document.body.classList.toggle('page',v==='staff');scrollTo(0,0);
- if(v==='staff'){if(location.hash!=='#connexion')history.pushState(null,'','#connexion')}else if(location.hash)history.replaceState(null,'',location.pathname);off&&off();off=null;if(v==='cart')await refresh();render()}
+const PAGE=document.body.classList.contains('page');
+async function go(v){if(v==='staff'&&!PAGE){location.href='./?connexion';return}if(v!=='staff'&&PAGE){location.href='./';return}view=v;off&&off();off=null;scrollTo(0,0);
+ if(v==='cart')await refresh();render()}
 const total=()=>cart.reduce((t,l)=>t+l.p*l.q,0);
 function bar(){const b=$('#bar');b.hidden=!cart.length||view!=='menu';b.textContent='Voir le panier : '+F(total())}
 async function refresh(){demo=false;try{menu=(await all(col('menu'))).sort((a,b)=>a.num-b.num);cfg={ouvert:false,frais:500,tel:'',adresse:'',...(await col('config').doc('main').get()).data()};pay=await all(col('paiements'));}catch(e){menu=[];pay=[];cfg={frais:500,tel:'',adresse:''}}
@@ -71,4 +72,4 @@ $('#ib').onclick=async()=>{if(prompt_){prompt_.prompt();prompt_=null;$('#install
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#install').hidden=false;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
 (async()=>{if(!firebaseConfig.apiKey)return $('#app').innerHTML='<p>Site à configurer : remplissez config.js (voir LISEZMOI).</p>';
- try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();ready=new Promise(f=>auth.onAuthStateChanged(f));addEventListener('popstate',()=>go(location.hash==='#connexion'?'staff':'menu'));await refresh();go(location.hash==='#connexion'?'staff':'menu')}catch{$('#app').textContent='Connexion impossible. Vérifiez Internet puis rechargez la page.'}})();
+ try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();ready=new Promise(f=>auth.onAuthStateChanged(f));await refresh();go(PAGE?'staff':'menu')}catch{$('#app').textContent='Connexion impossible. Vérifiez Internet puis rechargez la page.'}})();
