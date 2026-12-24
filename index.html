@@ -112,6 +112,9 @@ let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt
 $('#ib').onclick=async()=>{if(prompt_){prompt_.prompt();prompt_=null;$('#install').hidden=true}else alert('Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ».')};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#install').hidden=false;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+async function payOk(id,t){if(confirm('Avez-vous vu '+F(t)+' arriver sur le compte Mobile Money, avec le même ID ?'))await col('orders').doc(id).update({paye:true})}
+function money(){$('#pane').innerHTML=[...pay,{reseau:'',numero:'',titulaire:'',actif:true}].map(p=>`<form class="c" onsubmit="savePay(event,'${p.id||''}')"><b>${p.id?esc(p.reseau):'Ajouter un numéro'}</b><input name="reseau" placeholder="Réseau (Orange Money, Moov Money…)" value="${esc(p.reseau)}" required><input name="numero" type="tel" placeholder="Numéro" value="${esc(p.numero)}" required><input name="titulaire" placeholder="Nom du titulaire" value="${esc(p.titulaire)}" required><label><input style="width:auto" type="checkbox" name="actif" ${p.actif?'checked':''}> Actif</label><br><button>Enregistrer</button></form>`).join('')}
+async function savePay(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.actif=!!d.actif;await (id?col('paiements').doc(id):col('paiements').doc()).set(d);await refresh();money();alert('Numéro enregistré')}
 (async()=>{if(!firebaseConfig.apiKey)return $('#app').innerHTML='<p>Site à configurer : remplissez config.js (voir LISEZMOI).</p>';
  try{firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();ready=new Promise(f=>auth.onAuthStateChanged(f));await refresh();go(PAGE?'staff':'menu')}catch{$('#app').textContent='Connexion impossible. Vérifiez Internet puis rechargez la page.'}})();
 
